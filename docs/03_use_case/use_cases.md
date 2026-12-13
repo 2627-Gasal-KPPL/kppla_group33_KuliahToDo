@@ -63,3 +63,7 @@
   4. App menampilkan tugas tersebut, urut dari tenggat terdekat
 - **Wrong input:**
   - Tidak ada tugas yang cocok: app menampilkan "Tidak ada tugas dalam 7 hari ke depan"
+
+## Catatan Penyimpanan Data (R6)
+- Setiap perubahan (UC1, UC3, UC4) langsung disimpan ke file, dan semua tugas dimuat dari file saat app dibuka.
+- Jika file belum ada, app mulai dengan daftar kosong. Jika file tidak bisa dibaca atau isinya tidak valid, app menampilkan peringatan, menyimpan salinan ke `tasks.json.bak`, dan mulai dengan daftar kosong tanpa crash.
