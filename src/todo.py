@@ -1,10 +1,13 @@
 """KuliahTodo: pencatat tugas dan tenggat untuk mahasiswa."""
 
 import json
+import shutil
 from datetime import datetime, timedelta
 from pathlib import Path
 
 TASKS_FILE = Path(__file__).parent / "tasks.json"
+BACKUP_FILE = TASKS_FILE.with_name("tasks.json.bak")
+TASK_FIELDS = ("title", "course", "due", "done")
 DATE_FORMAT = "%Y-%m-%d"
 TIME_FORMAT = "%H:%M"
 DUE_FORMAT = f"{DATE_FORMAT} {TIME_FORMAT}"
@@ -25,16 +28,37 @@ def save_tasks(tasks):
         json.dump(tasks, file, indent=2, ensure_ascii=False)
 
 
+def is_valid_task(task):
+    """True jika task punya semua field dan tenggatnya berformat benar."""
+    if not isinstance(task, dict):
+        return False
+    if not all(field in task for field in TASK_FIELDS):
+        return False
+    return parse_text(str(task["due"]), DUE_FORMAT) is not None
+
+
+def back_up_corrupt_file():
+    """Salin file rusak ke tasks.json.bak agar isinya tidak hilang saat tertimpa."""
+    try:
+        shutil.copyfile(TASKS_FILE, BACKUP_FILE)
+    except OSError:
+        pass  # cadangan hanya tambahan; app tetap jalan walau gagal disalin
+
+
 def load_tasks():
+    """Baca tasks.json. Jika isinya rusak: cadangkan, beri peringatan, mulai kosong."""
     if not TASKS_FILE.exists():
         return []
     try:
         with open(TASKS_FILE, encoding="utf-8") as file:
             tasks = json.load(file)
-    except (json.JSONDecodeError, OSError):
+    except (ValueError, OSError):
         tasks = None
-    if not isinstance(tasks, list):
+    is_valid = isinstance(tasks, list) and all(is_valid_task(task) for task in tasks)
+    if not is_valid:
+        back_up_corrupt_file()
         print("Peringatan: tasks.json rusak, memulai dengan daftar kosong")
+        print(f"Salinan file lama disimpan di {BACKUP_FILE.name}")
         return []
     return tasks
 
