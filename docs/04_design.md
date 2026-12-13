@@ -36,13 +36,15 @@ Data disimpan dalam file JSON `tasks.json`. File disimpan otomatis setiap kali t
 
 Nomor tugas di `list` tidak disimpan, hanya dihitung dari urutan tampilan.
 
+Saat dimuat, isi `tasks.json` diperiksa: harus berupa list, dan tiap tugas harus punya field `title`, `course`, `due`, dan `done` dengan `due` berformat `YYYY-MM-DD HH:MM`. Jika file tidak bisa dibaca atau isinya tidak valid, app menampilkan peringatan, menyalin file lama ke `tasks.json.bak`, lalu mulai dengan daftar kosong.
+
 ## Code Structure
 
-Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`).
+Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`, `pathlib`, `shutil`).
 
 | Function | Job | Req |
 |----------|-----|-----|
-| `load_tasks()` | Baca `tasks.json` saat app dibuka. File belum ada: daftar kosong. File rusak: tampilkan peringatan, daftar kosong | R6 |
+| `load_tasks()` | Baca `tasks.json` saat app dibuka. File belum ada: daftar kosong. File tidak terbaca atau isinya tidak valid: cadangkan lewat back_up_corrupt_file(), tampilkan peringatan, daftar kosong | R6 |
 | `save_tasks()` | Tulis daftar tugas ke `tasks.json` | R6 |
 | `parse_due()` | Periksa tanggal dan jam lewat parse_text(), ubah jadi waktu tenggat. Salah format: tampilkan pesan error, tidak ada hasil (None) | R1 |
 | `add_task()` | Periksa input, cek judul belum dipakai, tambah tugas, simpan | R1, R6 |
@@ -58,3 +60,5 @@ Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`).
 | `show_tasks()` | Helper: urutkan tugas dari tenggat terdekat, lalu tampilkan satu baris per tugas | R2, R5 |
 | `run_command()` | Helper main(): jalankan satu perintah dan panggil function yang sesuai. Perintah tidak dikenal: tampilkan pesan. Return False jika app harus berhenti | - |
 | `show_commands()` | Helper main(): tampilkan daftar perintah yang tersedia saat app dibuka | - |
+| `is_valid_task()` | Helper load_tasks(): periksa bahwa satu tugas berupa dictionary dengan field title, course, due, done, dan tenggat berformat benar lewat parse_text() | R6 |
+| `back_up_corrupt_file()` | Helper load_tasks(): salin file rusak ke `tasks.json.bak` agar isinya tidak hilang saat tertimpa. Gagal menyalin: diabaikan | R6 |
