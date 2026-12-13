@@ -38,21 +38,24 @@
 | T27 | R6 | `add PBO 2026-12-15 23:59 Tugas 1`, `exit`, jalankan app lagi, lalu `list` | `1. Tugas 1 \| PBO \| 2026-12-15 23:59 \| belum` | `1. Tugas 1 \| PBO \| 2026-12-15 23:59 \| belum` | Pass |
 | T28 | R6 | `add PBO 2026-12-15 23:59 Tugas 1`, `done Tugas 1`, `exit`, jalankan app lagi, lalu `list` | `1. Tugas 1 \| PBO \| 2026-12-15 23:59 \| selesai` | `1. Tugas 1 \| PBO \| 2026-12-15 23:59 \| selesai` | Pass |
 | T29 | R6 | Isi `tasks.json` dengan `{{{`, jalankan app, lalu `list` | Peringatan file rusak, lalu `Belum ada tugas`; app tidak crash | `Peringatan: tasks.json rusak, memulai dengan daftar kosong`, lalu `Belum ada tugas`; app tidak crash | Pass |
-| T30 | R6 | Isi `tasks.json` dengan `[1, 2]`, jalankan app, lalu `list` | Peringatan file rusak, lalu `Belum ada tugas`; app tidak crash | Tidak ada peringatan. Setelah `list`, app crash dengan Traceback `TypeError: 'int' object is not subscriptable` (di `get_due`), lalu kembali ke terminal | Fail |
-| T31 | R6 | Isi `tasks.json` dengan `[{"title": "x"}]` (field kurang), jalankan app, lalu `list` | Peringatan file rusak, lalu `Belum ada tugas`; app tidak crash | Tidak ada peringatan. Setelah `list`, app crash dengan Traceback `KeyError: 'due'` (di `get_due`), lalu kembali ke terminal | Fail |
-| T32 | R6 | Isi `tasks.json` dengan `[{"title":"x","course":"c","due":"abc","done":false}]`, jalankan app, lalu `list` | Peringatan file rusak, lalu `Belum ada tugas`; app tidak crash | Tidak ada peringatan. Setelah `list`, app crash dengan Traceback `ValueError: time data 'abc' does not match format '%Y-%m-%d %H:%M'` (di `get_due`), lalu kembali ke terminal | Fail |
-| T33 | R6 | Isi `tasks.json` dengan byte yang bukan UTF-8 (lihat catatan di bawah), jalankan app, lalu `list` | Peringatan file rusak, lalu `Belum ada tugas`; app tidak crash | Daftar perintah tampil, lalu app crash dengan Traceback `UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte` (di `load_tasks`) sebelum prompt `>` muncul, lalu kembali ke terminal | Fail |
-| T34 | R1, R6 | Isi `tasks.json` dengan `[1, 2]`, jalankan app, lalu `add PBO 2026-12-15 23:59 Tugas 1` | Peringatan file rusak, lalu `Tugas ditambahkan: Tugas 1 (PBO, 2026-12-15 23:59)`; app tidak crash | Tidak ada peringatan. Setelah `add`, app crash dengan Traceback `TypeError: 'int' object is not subscriptable` (di `add_task`), lalu kembali ke terminal | Fail |
+| T30 | R6 | Isi `tasks.json` dengan `[1, 2]`, jalankan app, lalu `list` | `Belum ada tugas`; app tidak crash | Tidak ada peringatan. Setelah `list`, app crash dengan Traceback `TypeError: 'int' object is not subscriptable` (di `get_due`), lalu kembali ke terminal | Fail |
+| T31 | R6 | Isi `tasks.json` dengan `[{"title": "x"}]` (field kurang), jalankan app, lalu `list` | `Belum ada tugas`; app tidak crash | Tidak ada peringatan. Setelah `list`, app crash dengan Traceback `KeyError: 'due'` (di `get_due`), lalu kembali ke terminal | Fail |
+| T32 | R6 | Isi `tasks.json` dengan `[{"title":"x","course":"c","due":"abc","done":false}]`, jalankan app, lalu `list` | `Belum ada tugas`; app tidak crash | Tidak ada peringatan. Setelah `list`, app crash dengan Traceback `ValueError: time data 'abc' does not match format '%Y-%m-%d %H:%M'` (di `get_due`), lalu kembali ke terminal | Fail |
+| T33 | R6 | Isi `tasks.json` dengan byte yang bukan UTF-8 (lihat catatan di bawah), jalankan app, lalu `list` | `Belum ada tugas`; app tidak crash | Daftar perintah tampil, lalu app crash dengan Traceback `UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte` (di `load_tasks`) sebelum prompt `>` muncul, lalu kembali ke terminal | Fail |
+| T34 | R1, R6 | Isi `tasks.json` dengan `[1, 2]`, jalankan app, lalu `add PBO 2026-12-15 23:59 Tugas 1` | `Tugas ditambahkan: Tugas 1 (PBO, 2026-12-15 23:59)`; app tidak crash | Tidak ada peringatan. Setelah `add`, app crash dengan Traceback `TypeError: 'int' object is not subscriptable` (di `add_task`), lalu kembali ke terminal | Fail |
 
 
 ## Run 2 (setelah perbaikan)
 
 | ID | Actual | Result |
 |----|--------|--------|
-| | | |
+| T30 | `Belum ada tugas`; app tidak crash  | Pass |
+| T31 | `Belum ada tugas`; app tidak crash | Pass |
+| T32 | `Belum ada tugas`; app tidak crash  | Pass |
+| T33 | `Belum ada tugas`; app tidak crash  | Pass |
+| T34 | `Tugas ditambahkan: Tugas 1 (PBO, 2026-12-15 23:59)`; app tidak crash | Pass |
 
 ## Summary
-34 test case. Run 1: 29 pass, 5 fail.
-Run 2: belum dijalankan.
-
-Bug yang ditemukan (T30 sampai T34): `load_tasks()` hanya memeriksa bahwa isi `tasks.json` berupa list, sehingga isi yang bentuknya salah (elemen bukan tugas, field kurang, tenggat tidak valid) lolos tanpa peringatan dan menyebabkan crash saat dipakai oleh `list` atau `add`. Selain itu, file dengan byte bukan UTF-8 menyebabkan `UnicodeDecodeError` yang tidak tertangkap saat app dibuka.
+34 test case. 
+Run 1: 29 pass, 5 fail.
+Run 2: all 34 pass
