@@ -50,10 +50,11 @@ Bahasa: Python 3.10+, hanya library bawaan (`json`, `datetime`).
 | `mark_done()` | Cari tugas dengan judul sama persis, tandai selesai, simpan | R3, R6 |
 | `delete_task()` | Cari tugas dengan judul sama persis, hapus, simpan | R4, R6 |
 | `upcoming_tasks()` | Pilih tugas belum selesai dengan tenggat dari sekarang sampai 7 hari ke depan, tampilkan lewat show_tasks() | R5 |
-| `main()` | Jalankan loop perintah, baca input, panggil function yang sesuai | - |
+| `main()` | Tampilkan daftar perintah, muat data, lalu jalankan loop perintah: baca input dan panggil function yang sesuai | - |
 | `parse_text()` | Helper parse_due(): ubah teks menjadi waktu, menolak format yang tidak persis (misalnya 2026-2-3). Salah format: tidak ada hasil (None), tanpa mencetak pesan | R1 |
 | `get_due()` | Helper: ubah teks tenggat sebuah tugas menjadi waktu, dipakai untuk mengurutkan dan membandingkan | R2, R5 |
 | `find_task()` | Helper: cari tugas dengan judul sama persis. Judul kosong atau tidak ditemukan: tampilkan pesan error, tidak ada hasil (None). berfungsi untuk mark_done() dan delete_task() | R3, R4 |
 | `format_task()` | Helper: ubah satu tugas menjadi satu baris teks (nomor, judul, mata kuliah, tenggat, status) | R2, R5 |
 | `show_tasks()` | Helper: urutkan tugas dari tenggat terdekat, lalu tampilkan satu baris per tugas | R2, R5 |
 | `run_command()` | Helper main(): jalankan satu perintah dan panggil function yang sesuai. Perintah tidak dikenal: tampilkan pesan. Return False jika app harus berhenti | - |
+| `show_commands()` | Helper main(): tampilkan daftar perintah yang tersedia saat app dibuka | - |

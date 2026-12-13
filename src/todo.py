@@ -10,6 +10,14 @@ TIME_FORMAT = "%H:%M"
 DUE_FORMAT = f"{DATE_FORMAT} {TIME_FORMAT}"
 ADD_USAGE = "add <mata_kuliah> <YYYY-MM-DD> <HH:MM> <judul>"
 UPCOMING_DAYS = 7
+COMMAND_HELP = (
+    f"{ADD_USAGE}: tambah tugas baru",
+    "list: tampilkan semua tugas, urut dari tenggat terdekat",
+    "done <judul>: tandai tugas selesai",
+    "delete <judul>: hapus tugas",
+    f"upcoming: tampilkan tugas belum selesai dalam {UPCOMING_DAYS} hari ke depan",
+    "exit: tutup app",
+)
 
 
 def save_tasks(tasks):
@@ -164,7 +172,16 @@ def run_command(tasks, command, args):
     return True
 
 
+def show_commands():
+    """Cetak daftar perintah yang tersedia."""
+    print("Perintah yang tersedia:")
+    for command_help in COMMAND_HELP:
+        print(f"  {command_help}")
+    print()
+
+
 def main():
+    show_commands()
     tasks = load_tasks()
     while True:
         try:
